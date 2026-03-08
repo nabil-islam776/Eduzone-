@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduZoneList — Top Rated Online Learning Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#2563eb;--pd:#1d4ed8;--pl:#eff6ff;--accent:#f59e0b;--green:#10b981;--dark:#0f172a;--text:#1e293b;--muted:#64748b;--light:#f8fafc;--white:#fff;--border:#e2e8f0;--red:#ef4444;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden;}
+/* TOPBAR */
+.topbar{background:var(--primary);color:white;text-align:center;padding:9px 20px;font-size:13px;font-weight:700;}
+.topbar a{color:#fbbf24;text-decoration:none;}
+/* NAV */
+nav{background:white;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200;box-shadow:0 2px 10px rgba(0,0,0,0.06);}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:68px;}
+.logo{font-family:'Poppins',sans-serif;font-size:22px;font-weight:800;color:var(--primary);text-decoration:none;display:flex;align-items:center;gap:10px;}
+.logo-box{width:38px;height:38px;background:linear-gradient(135deg,var(--primary),var(--pd));border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-size:18px;}
+.nl{display:flex;align-items:center;gap:2px;}
+.nl a{color:var(--text);text-decoration:none;padding:8px 13px;border-radius:8px;font-size:14px;font-weight:700;transition:all .2s;}
+.nl a:hover{color:var(--primary);background:var(--pl);}
+.nb{display:flex;gap:10px;align-items:center;}
+.bno{border:2px solid var(--primary);color:var(--primary);background:transparent;padding:8px 18px;border-radius:8px;font-size:13px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s;}
+.bno:hover{background:var(--primary);color:white;}
+.bnf{background:var(--primary);color:white;padding:8px 20px;border-radius:8px;font-size:13px;font-weight:800;cursor:pointer;border:none;font-family:'Nunito',sans-serif;transition:all .2s;}
+.bnf:hover{background:var(--pd);}
+/* HERO */
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 60%,#2563eb 100%);color:white;padding:80px 24px 100px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-120px;right:-80px;width:480px;height:480px;background:radial-gradient(circle,rgba(255,255,255,0.04),transparent 70%);border-radius:50%;}
+.hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 480px;gap:60px;align-items:center;position:relative;z-index:1;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.4);color:#fbbf24;padding:6px 16px;border-radius:100px;font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:22px;}
+.hero h1{font-family:'Poppins',sans-serif;font-size:clamp(32px,4vw,54px);font-weight:800;line-height:1.15;margin-bottom:20px;}
+.hero h1 span{color:#fbbf24;}
+.hero p{font-size:16px;color:rgba(255,255,255,.75);line-height:1.8;margin-bottom:34px;max-width:480px;}
+.hbtns{display:flex;gap:14px;flex-wrap:wrap;}
+.bhp{background:#f59e0b;color:#0f172a;padding:14px 34px;border-radius:10px;font-size:15px;font-weight:800;border:none;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .25s;box-shadow:0 8px 24px rgba(245,158,11,.3);}
+.bhp:hover{background:#d97706;transform:translateY(-2px);}
+.bho{background:transparent;color:white;padding:14px 30px;border-radius:10px;font-size:15px;font-weight:700;border:2px solid rgba(255,255,255,.3);cursor:pointer;font-family:'Nunito',sans-serif;transition:all .25s;}
+.bho:hover{border-color:white;}
+/* Hero card */
+.hcard{background:rgba(255,255,255,.07);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.hstat{background:rgba(255,255,255,.06);border-radius:14px;padding:18px;text-align:center;}
+.hstat-n{font-family:'Poppins',sans-serif;font-size:28px;font-weight:900;color:#fbbf24;line-height:1;}
+.hstat-l{font-size:12px;color:rgba(255,255,255,.6);margin-top:5px;font-weight:700;}
+.hfree{grid-column:span 2;background:linear-gradient(135deg,var(--green),#059669);border-radius:14px;padding:18px;text-align:center;}
+.hfree-n{font-family:'Poppins',sans-serif;font-size:40px;font-weight:900;color:white;line-height:1;}
+.hfree-l{font-size:13px;color:rgba(255,255,255,.8);font-weight:700;margin-top:4px;}
+/* TRUST */
+.trust{background:var(--light);border-bottom:1px solid var(--border);padding:16px 24px;}
+.trust-in{max-width:1200px;margin:0 auto;display:flex;justify-content:center;gap:48px;flex-wrap:wrap;}
+.ti{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--muted);}
+/* SECTION */
+section{padding:80px 24px;}
+.si{max-width:1200px;margin:0 auto;}
+.stag{display:inline-block;background:var(--pl);color:var(--primary);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:5px 14px;border-radius:100px;margin-bottom:12px;}
+.stitle{font-family:'Poppins',sans-serif;font-size:clamp(24px,3.5vw,36px);font-weight:800;color:var(--dark);margin-bottom:10px;line-height:1.25;}
+.ssub{font-size:15px;color:var(--muted);line-height:1.7;max-width:580px;}
+.sh{margin-bottom:44px;}
+.sh.c{text-align:center;}.sh.c .ssub{margin:0 auto;}
+/* CLASSES */
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:12px;max-width:900px;margin:0 auto;}
+.cb{background:var(--light);border:2px solid var(--border);border-radius:12px;padding:18px 10px;text-align:center;cursor:pointer;transition:all .2s;position:relative;}
+.cb:hover{border-color:var(--primary);background:var(--pl);}
+.cb.on{border-color:var(--primary);background:var(--primary);}
+.cb.on .cn{color:white;}.cb.on .cl{color:rgba(255,255,255,.7);}
+.cn{font-family:'Poppins',sans-serif;font-size:26px;font-weight:800;color:var(--primary);line-height:1;}
+.cl{font-size:11px;color:var(--muted);margin-top:4px;font-weight:700;}
+.ctick{position:absolute;top:6px;right:7px;background:var(--green);color:white;font-size:8px;font-weight:800;padding:2px 6px;border-radius:100px;display:none;}
+.cb.on .ctick{display:block;}
+.ccpanel{max-width:900px;margin:26px auto 0;background:white;border:1.5px solid var(--border);border-radius:16px;overflow:hidden;display:none;}
+.ccpanel.show{display:block;}
+.cch{background:var(--primary);color:white;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;}
+.ccht{font-size:16px;font-weight:800;}
+.cctag{background:rgba(255,255,255,.2);padding:4px 14px;border-radius:100px;font-size:12px;font-weight:700;}
+.cci{padding:8px 0;}
+.ccrow{display:flex;align-items:center;gap:14px;padding:13px 22px;border-bottom:1px solid var(--border);transition:all .2s;cursor:pointer;}
+.ccrow:last-child{border-bottom:none;}
+.ccrow:hover{background:var(--pl);}
+.ccico{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.if{background:#dcfce7;}.il{background:#fee2e2;}.ik{background:var(--light);}
+.ccname{font-size:14px;font-weight:700;color:var(--dark);}
+.ccmeta{font-size:12px;color:var(--muted);margin-top:2px;}
+.ccbadge{font-size:11px;font-weight:800;padding:4px 12px;border-radius:100px;flex-shrink:0;}
+.bf{background:#dcfce7;color:#065f46;}.bl{background:#fee2e2;color:#991b1b;}.bk{background:var(--light);color:var(--muted);}
+/* COURSES */
+.crsg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px;}
+.crsc{background:white;border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all .25s;cursor:pointer;}
+.crsc:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,.09);border-color:var(--primary);}
+.crsth{height:155px;display:flex;align-items:center;justify-content:center;font-size:58px;position:relative;}
+.t1{background:linear-gradient(135deg,#eff6ff,#dbeafe);}
+.t2{background:linear-gradient(135deg,#f0fdf4,#dcfce7);}
+.t3{background:linear-gradient(135deg,#fff7ed,#fed7aa);}
+.t4{background:linear-gradient(135deg,#fdf4ff,#f3e8ff);}
+.t5{background:linear-gradient(135deg,#fefce8,#fef08a);}
+.t6{background:linear-gradient(135deg,#fff1f2,#fecdd3);}
+.frb{position:absolute;top:12px;right:12px;background:var(--green);color:white;font-size:10px;font-weight:800;padding:4px 11px;border-radius:100px;}
+.crsbody{padding:18px;}
+.crscls{font-size:11px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;}
+.crstitle{font-size:16px;font-weight:800;color:var(--dark);margin-bottom:7px;line-height:1.3;}
+.crsdesc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px;}
+.crsmeta{display:flex;gap:12px;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:14px;}
+.crsft{display:flex;align-items:center;justify-content:space-between;}
+.crsprice{font-family:'Poppins',sans-serif;font-size:18px;font-weight:800;color:var(--primary);}
+.crsprice .old{font-size:12px;text-decoration:line-through;color:var(--muted);font-weight:500;margin-left:5px;}
+.benroll{background:var(--primary);color:white;border:none;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s;}
+.benroll:hover{background:var(--pd);}
+/* FREE */
+.freesec{background:linear-gradient(135deg,#064e3b,#047857,#059669);}
+.freein{max-width:860px;margin:0 auto;text-align:center;color:white;}
+.freebig{font-family:'Poppins',sans-serif;font-size:clamp(60px,10vw,100px);font-weight:900;line-height:1;color:#a7f3d0;text-shadow:0 0 60px rgba(167,243,208,.4);margin-bottom:10px;}
+.freein h2{font-family:'Poppins',sans-serif;font-size:clamp(22px,3vw,32px);font-weight:800;margin-bottom:14px;}
+.freein p{font-size:16px;color:rgba(255,255,255,.75);line-height:1.8;max-width:560px;margin:0 auto 30px;}
+.fchips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:30px;}
+.fchip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:white;padding:7px 18px;border-radius:100px;font-size:13px;font-weight:700;}
+/* STATS */
+.statssec{background:var(--primary);padding:0;}
+.statsg{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2px;background:rgba(255,255,255,.1);}
+.statbox{background:rgba(255,255,255,.05);padding:40px 20px;text-align:center;}
+.statn{font-family:'Poppins',sans-serif;font-size:clamp(30px,4vw,46px);font-weight:900;color:white;line-height:1;}
+.statl{font-size:13px;color:rgba(255,255,255,.65);margin-top:8px;font-weight:600;}
+/* LIVE */
+.livewrap{max-width:980px;margin:0 auto;}
+.livehbar{display:flex;align-items:center;justify-content:space-between;background:white;border:1px solid var(--border);border-radius:16px 16px 0 0;padding:13px 20px;border-bottom:none;}
+.livebadge{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:white;padding:5px 14px;border-radius:100px;font-size:11px;font-weight:800;letter-spacing:.5px;}
+.ldot{width:6px;height:6px;background:white;border-radius:50%;animation:lpulse 1.2s infinite;}
+@keyframes lpulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.3;transform:scale(1.5);}}
+.livebody{display:grid;grid-template-columns:1fr 310px;border:1px solid var(--border);border-radius:0 0 16px 16px;overflow:hidden;background:white;min-height:470px;}
+/* stage */
+.stage{background:linear-gradient(180deg,#1a2e1a,#0d1a0d);position:relative;display:flex;flex-direction:column;overflow:hidden;min-height:470px;}
+.slight{position:absolute;top:0;left:50%;transform:translateX(-50%);width:70px;height:3px;background:#fffde7;box-shadow:0 0 36px 14px rgba(255,253,231,.16);border-radius:2px;}
+.board{position:absolute;top:12px;left:16px;right:16px;height:152px;background:#1a3320;border:3px solid #2d5a3a;border-radius:6px;padding:11px 14px;box-shadow:inset 0 2px 10px rgba(0,0,0,.4);}
+.board::after{content:'';position:absolute;bottom:-6px;left:-3px;right:-3px;height:6px;background:#5a3a1a;border-radius:0 0 3px 3px;}
+.boardtxt{font-family:'Courier New',monospace;font-size:11px;line-height:1.9;color:#a8f0a0;white-space:pre-wrap;height:100%;overflow:hidden;}
+.chalk-t{position:absolute;top:173px;left:20px;display:flex;gap:5px;}
+.ch{height:5px;border-radius:3px;}
+.wdots{position:absolute;top:163px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.65);padding:5px 13px;border-radius:100px;display:none;align-items:center;gap:7px;white-space:nowrap;}
+.wdt{font-size:10px;color:#a8f0a0;}
+.wdd{width:5px;height:5px;background:#a8f0a0;border-radius:50%;display:inline-block;}
+.sbub{position:absolute;bottom:220px;left:50%;transform:translateX(-50%);background:white;color:#1e293b;padding:9px 14px;border-radius:13px;border-bottom-left-radius:3px;font-size:12px;line-height:1.55;max-width:250px;white-space:normal;box-shadow:0 4px 14px rgba(0,0,0,.25);font-family:'Nunito',sans-serif;font-weight:700;text-align:center;min-width:190px;z-index:5;}
+.sbub::after{content:'';position:absolute;bottom:-9px;left:20px;border:9px solid transparent;border-top-color:white;border-bottom:none;}
+.tfig{position:absolute;bottom:0;left:50%;transform:translateX(-50%);z-index:3;}
+/* Chat */
+.lchat{display:flex;flex-direction:column;border-left:1px solid var(--border);}
+.lchead{padding:12px 15px;border-bottom:1px solid var(--border);font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1px;display:flex;justify-content:space-between;align-items:center;}
+.lthink{font-size:11px;color:var(--primary);font-weight:700;display:none;}
+.lcmsgs{flex:1;padding:11px;overflow-y:auto;max-height:330px;display:flex;flex-direction:column;gap:9px;scroll-behavior:smooth;}
+.lmsg{display:flex;gap:7px;align-items:flex-start;}
+.lmav{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+.lmav.t{background:linear-gradient(135deg,#c8a882,#b8956e);border:2px solid rgba(37,99,235,.25);}
+.lmav.s{background:rgba(37,99,235,.08);}
+.lmname{font-size:9px;font-weight:800;letter-spacing:.3px;margin-bottom:2px;}
+.lmname.t{color:var(--primary);}.lmname.s{color:var(--muted);}
+.lmbub{padding:8px 11px;border-radius:11px;border-top-left-radius:2px;font-size:12.5px;line-height:1.6;max-width:220px;}
+.lmbub.t{background:var(--pl);border:1px solid rgba(37,99,235,.12);}
+.lmbub.s{background:var(--light);border:1px solid var(--border);}
+.lcinput{padding:10px;border-top:1px solid var(--border);}
+.lcirow{display:flex;gap:7px;margin-bottom:7px;}
+.lci{flex:1;background:var(--light);border:1.5px solid var(--border);border-radius:9px;padding:9px 12px;font-size:13px;color:var(--text);font-family:'Nunito',sans-serif;outline:none;transition:border .2s;}
+.lci:focus{border-color:var(--primary);}
+.lci::placeholder{color:rgba(100,116,139,.45);}
+.lsend{background:var(--primary);color:white;border:none;width:38px;height:38px;border-radius:9px;cursor:pointer;font-size:16px;flex-shrink:0;transition:all .2s;display:flex;align-items:center;justify-content:center;}
+.lsend:hover{background:var(--pd);}
+.lqbs{display:flex;flex-wrap:wrap;gap:5px;}
+.lqb{background:var(--light);border:1px solid var(--border);color:var(--muted);padding:4px 9px;border-radius:100px;font-size:10.5px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s;}
+.lqb:hover{border-color:var(--primary);color:var(--primary);}
+.livebottom{background:white;border:1px solid var(--border);border-top:none;border-radius:0 0 16px 16px;padding:13px 20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+/* TEACHER */
+.tchcard{max-width:800px;margin:0 auto;background:white;border:1px solid var(--border);border-radius:20px;padding:38px;display:flex;gap:30px;align-items:center;flex-wrap:wrap;}
+.tchimg{width:116px;height:116px;border-radius:50%;background:linear-gradient(135deg,#c8a882,#b8956e);display:flex;align-items:center;justify-content:center;font-size:50px;flex-shrink:0;box-shadow:0 0 0 5px var(--pl),0 12px 36px rgba(37,99,235,.14);}
+.tchi h3{font-family:'Poppins',sans-serif;font-size:24px;font-weight:800;color:var(--dark);margin-bottom:4px;}
+.tchi-role{display:inline-block;background:var(--pl);color:var(--primary);font-size:12px;font-weight:800;padding:4px 14px;border-radius:100px;margin-bottom:14px;}
+.tchi p{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:18px;}
+.tsts{display:flex;gap:26px;flex-wrap:wrap;}
+.tstn{font-family:'Poppins',sans-serif;font-size:22px;font-weight:800;color:var(--primary);}
+.tstl{font-size:11px;color:var(--muted);font-weight:600;}
+/* REVIEWS */
+.revg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;}
+.revc{background:white;border:1px solid var(--border);border-radius:14px;padding:22px;transition:all .2s;}
+.revc:hover{box-shadow:0 8px 28px rgba(0,0,0,.07);}
+.rstars{color:#f59e0b;font-size:14px;margin-bottom:9px;}
+.rtxt{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:13px;}
+.rauth{display:flex;align-items:center;gap:9px;}
+.rav{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--pd));color:white;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;}
+.rname{font-size:14px;font-weight:800;color:var(--dark);}
+.rcls{font-size:12px;color:var(--muted);}
+/* PAYMENT */
+.ptabs{display:flex;background:var(--light);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:24px;}
+.ptab{flex:1;padding:13px;text-align:center;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;border:none;font-family:'Nunito',sans-serif;color:var(--muted);background:transparent;}
+.ptab.on{background:var(--primary);color:white;}
+.pcard{background:white;border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+.pcardtop{padding:30px;border-bottom:1px solid var(--border);}
+.pmeths{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0;}
+.pmt{display:flex;align-items:center;gap:7px;background:var(--light);border:1.5px solid var(--border);padding:9px 16px;border-radius:9px;font-size:13px;font-weight:700;transition:all .2s;}
+.pmt:hover{border-color:var(--primary);color:var(--primary);background:var(--pl);}
+.pnumbox{background:linear-gradient(135deg,#eff6ff,#dbeafe);border:2px solid var(--primary);border-radius:12px;padding:22px;text-align:center;}
+.pnumlbl{font-size:11px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:1px;margin-bottom:7px;}
+.pnum{font-family:'Poppins',sans-serif;font-size:clamp(22px,4vw,34px);font-weight:900;color:var(--pd);letter-spacing:3px;margin-bottom:13px;}
+.cpybtn{background:var(--primary);color:white;border:none;padding:10px 22px;border-radius:8px;font-size:13px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s;}
+.cpybtn:hover{background:var(--pd);}
+.cpybtn.done{background:var(--green);}
+.psteps{padding:26px 30px;}
+.pstl{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;}
+.psrow{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--border);}
+.psrow:last-child{border-bottom:none;}
+.psn{width:30px;height:30px;min-width:30px;background:var(--primary);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;}
+.pst{font-size:14px;color:var(--muted);line-height:1.7;padding-top:4px;}
+.pst strong{color:var(--dark);}
+/* FOOTER */
+footer{background:#0f172a;color:white;padding:56px 24px 28px;}
+.ftin{max-width:1200px;margin:0 auto;}
+.ftop{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:38px;margin-bottom:44px;}
+.flogo{font-family:'Poppins',sans-serif;font-size:22px;font-weight:800;color:white;margin-bottom:13px;}
+.fdesc{font-size:14px;color:rgba(255,255,255,.42);line-height:1.8;margin-bottom:18px;}
+.fcontact{font-size:13px;color:rgba(255,255,255,.45);line-height:2;}
+.fcontact a{color:#60a5fa;text-decoration:none;}
+.fcol h4{font-size:14px;font-weight:800;color:white;margin-bottom:14px;}
+.fcol a{display:block;font-size:13px;color:rgba(255,255,255,.42);text-decoration:none;margin-bottom:7px;transition:color .2s;}
+.fcol a:hover{color:#60a5fa;}
+.fbot{border-top:1px solid rgba(255,255,255,.08);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.fbot p,.fbot a{font-size:13px;color:rgba(255,255,255,.3);text-decoration:none;}
+.fbot a:hover{color:#60a5fa;}
+/* ANIM */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes bounce2{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+@keyframes teacherW{0%,100%{transform:translateX(-50%) rotate(-1.5deg);}50%{transform:translateX(-50%) rotate(1deg);}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr;}.ftop{grid-template-columns:1fr 1fr;}.livebody{grid-template-columns:1fr;}.lchat{border-left:none;border-top:1px solid var(--border);}.stage{min-height:280px;}}
+@media(max-width:640px){.nl{display:none;}.hero{padding:56px 20px 70px;}.ftop{grid-template-columns:1fr;}section{padding:56px 18px;}.statsg{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+
+<div class="topbar">🚀 First Month 100% FREE — No Payment Needed! &nbsp;|&nbsp; WhatsApp: <a href="tel:01633003462">📱 01633-003462</a></div>
+
+<nav>
+<div class="nav-inner">
+  <a href="#" class="logo"><div class="logo-box">📚</div>EduZoneList</a>
+  <div class="nl">
+    <a href="#classes">Classes</a><a href="#courses">Courses</a>
+    <a href="#live">Live Class</a><a href="#reviews">Reviews</a><a href="#payment">Payment</a>
+  </div>
+  <div class="nb">
+    <button class="bno" onclick="go('payment')">Login</button>
+    <button class="bnf" onclick="go('free')">Start Free 🎉</button>
+  </div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:80px 24px 100px;">
+<div class="hero-inner">
+  <div>
+    <div class="hero-badge">🏆 Bangladesh's Top Rated Online Institute</div>
+    <h1>Learn Smarter,<br><span>Earn Better</span><br>From Home</h1>
+    <p>Live nightly classes from Class 1 to 12, taught by one dedicated expert. First month completely free — no payment, no card required.</p>
+    <div class="hbtns">
+      <button class="bhp" onclick="go('classes')">📚 Select Your Class</button>
+      <button class="bho" onclick="go('free')">1st Month FREE →</button>
+    </div>
+  </div>
+  <div>
+    <div class="hcard">
+      <div class="hstat"><div class="hstat-n">12</div><div class="hstat-l">Classes (1–12)</div></div>
+      <div class="hstat"><div class="hstat-n">10 PM</div><div class="hstat-l">Live Every Night</div></div>
+      <div class="hstat"><div class="hstat-n">100%</div><div class="hstat-l">Recorded Backup</div></div>
+      <div class="hstat"><div class="hstat-n">24/7</div><div class="hstat-l">Support</div></div>
+      <div class="hfree"><div class="hfree-n">FREE</div><div class="hfree-l">First Month — 0 Taka!</div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="trust"><div class="trust-in">
+  <div class="ti">✅ Govt. Registered</div><div class="ti">🎓 Certificate</div>
+  <div class="ti">🔴 Live Nightly</div><div class="ti">🎥 Recorded</div><div class="ti">💬 24/7 Support</div>
+</div></div>
+
+<!-- CLASS SELECTOR -->
+<section id="classes" style="background:white;">
+<div class="si">
+  <div class="sh c">
+    <div class="stag">Select Class</div>
+    <div class="stitle reveal">Which Class Are You In?</div>
+    <p class="ssub reveal">Tap your class to see your full course schedule</p>
+  </div>
+  <div class="cg">
+    <div class="cb" onclick="sc(1)"><div class="ctick">✓</div><div class="cn">1</div><div class="cl">Class One</div></div>
+    <div class="cb" onclick="sc(2)"><div class="ctick">✓</div><div class="cn">2</div><div class="cl">Class Two</div></div>
+    <div class="cb" onclick="sc(3)"><div class="ctick">✓</div><div class="cn">3</div><div class="cl">Class Three</div></div>
+    <div class="cb" onclick="sc(4)"><div class="ctick">✓</div><div class="cn">4</div><div class="cl">Class Four</div></div>
+    <div class="cb" onclick="sc(5)"><div class="ctick">✓</div><div class="cn">5</div><div class="cl">Class Five</div></div>
+    <div class="cb" onclick="sc(6)"><div class="ctick">✓</div><div class="cn">6</div><div class="cl">Class Six</div></div>
+    <div class="cb" onclick="sc(7)"><div class="ctick">✓</div><div class="cn">7</div><div class="cl">Class Seven</div></div>
+    <div class="cb" onclick="sc(8)"><div class="ctick">✓</div><div class="cn">8</div><div class="cl">Class Eight</div></div>
+    <div class="cb" onclick="sc(9)"><div class="ctick">✓</div><div class="cn">9</div><div class="cl">Class Nine</div></div>
+    <div class="cb" onclick="sc(10)"><div class="ctick">✓</div><div class="cn">10</div><div class="cl">Class Ten</div></div>
+    <div class="cb" onclick="sc(11)"><div class="ctick">✓</div><div class="cn">11</div><div class="cl">Class Eleven</div></div>
+    <div class="cb" onclick="sc(12)"><div class="ctick">✓</div><div class="cn">12</div><div class="cl">Class Twelve</div></div>
+  </div>
+  <div class="ccpanel" id="ccp">
+    <div class="cch"><div class="ccht" id="cct">📖 Course Schedule</div><div class="cctag" id="ccta">—</div></div>
+    <div class="cci" id="ccl"></div>
+  </div>
+</div>
+</section>
+
+<!-- COURSES -->
+<section id="courses" style="background:var(--light);">
+<div class="si">
+  <div class="sh c">
+    <div class="stag">Courses</div>
+    <div class="stitle reveal">Featured Courses</div>
+    <p class="ssub reveal">Unlock everything — or start free for the first month</p>
+  </div>
+  <div class="crsg">
+    <div class="crsc"><div class="crsth t1">📐<span class="frb">1 Month Free</span></div><div class="crsbody"><div class="crscls">Class 6–10</div><div class="crstitle">Mathematics — Basic to Advanced</div><div class="crsdesc">Algebra, geometry, fractions, equations — everything from scratch with daily live sessions.</div><div class="crsmeta"><span>🎥 Live + Recorded</span><span>⏰ 60 Classes</span></div><div class="crsft"><div class="crsprice">Free <span class="old">৳2000</span></div><button class="benroll" onclick="go('free')">Enroll Free</button></div></div></div>
+    <div class="crsc"><div class="crsth t2">🔬<span class="frb">1 Month Free</span></div><div class="crsbody"><div class="crscls">Class 8–10</div><div class="crstitle">Science Bundle — Physics, Chemistry & Biology</div><div class="crsdesc">All three sciences in one pack. Live nightly, recordings always available.</div><div class="crsmeta"><span>🎥 Live + Recorded</span><span>⏰ 90 Classes</span></div><div class="crsft"><div class="crsprice">Free <span class="old">৳3000</span></div><button class="benroll" onclick="go('free')">Enroll Free</button></div></div></div>
+    <div class="crsc"><div class="crsth t3">📝<span class="frb">1 Month Free</span></div><div class="crsbody"><div class="crscls">Class 1–5</div><div class="crstitle">Primary Foundation Pack</div><div class="crsdesc">English, Math, Science and Drawing for young learners — fun and interactive.</div><div class="crsmeta"><span>🎥 Live + Recorded</span><span>⏰ 48 Classes</span></div><div class="crsft"><div class="crsprice">Free <span class="old">৳1500</span></div><button class="benroll" onclick="go('free')">Enroll Free</button></div></div></div>
+    <div class="crsc"><div class="crsth t4">🎓</div><div class="crsbody"><div class="crscls">Class 11–12</div><div class="crstitle">HSC Complete Preparation</div><div class="crsdesc">Physics, Chemistry, Biology, Math and English — full HSC prep with exam strategies.</div><div class="crsmeta"><span>🎥 Live + Recorded</span><span>⏰ 120 Classes</span></div><div class="crsft"><div class="crsprice">৳1500 <span class="old">৳5000</span></div><button class="benroll" onclick="go('payment')">Enroll Now</button></div></div></div>
+    <div class="crsc"><div class="crsth t5">✏️</div><div class="crsbody"><div class="crscls">Class 9–10</div><div class="crstitle">SSC Complete Preparation</div><div class="crsdesc">Full SSC syllabus in live nightly sessions. Recordings available 24/7.</div><div class="crsmeta"><span>🎥 Live + Recorded</span><span>⏰ 100 Classes</span></div><div class="crsft"><div class="crsprice">৳1200 <span class="old">৳4000</span></div><button class="benroll" onclick="go('payment')">Enroll Now</button></div></div></div>
+    <div class="crsc"><div class="crsth t6">🌍</div><div class="crsbody"><div class="crscls">Class 6–8</div><div class="crstitle">English Language Mastery</div><div class="crsdesc">Grammar, writing, reading and communication — build strong English foundation.</div><div class="crsmeta"><span>🎥 Live + Recorded</span><span>⏰ 72 Classes</span></div><div class="crsft"><div class="crsprice">৳800 <span class="old">৳2500</span></div><button class="benroll" onclick="go('payment')">Enroll Now</button></div></div></div>
+  </div>
+</div>
+</section>
+
+<!-- STATS -->
+<div class="statssec"><div class="statsg">
+  <div class="statbox"><div class="statn">10,000+</div><div class="statl">Students Enrolled</div></div>
+  <div class="statbox"><div class="statn">12</div><div class="statl">Classes (1–12)</div></div>
+  <div class="statbox"><div class="statn">365</div><div class="statl">Live Classes / Year</div></div>
+  <div class="statbox"><div class="statn">100%</div><div class="statl">Recorded Backup</div></div>
+</div></div>
+
+<!-- FREE MONTH -->
+<section id="free" class="freesec" style="padding:80px 24px;">
+<div class="freein">
+  <div class="freebig">FREE</div>
+  <h2>First Month — Zero Payment</h2>
+  <p>New students get full access to all live classes and recordings for the first month. Zero taka. No card. No catch. After the free month, pay to continue.</p>
+  <div class="fchips">
+    <div class="fchip">✅ All 12 Classes</div><div class="fchip">✅ Live 10–11 PM Daily</div>
+    <div class="fchip">✅ All Recordings</div><div class="fchip">✅ 0 Taka</div><div class="fchip">✅ No Hidden Fees</div>
+  </div>
+  <button class="bhp" onclick="go('payment')">Register Free Now →</button>
+</div>
+</section>
+
+<!-- LIVE CLASS -->
+<section id="live" style="background:var(--light);padding:80px 24px;">
+<div class="si">
+  <div class="sh c">
+    <div class="stag">🔴 Live Now</div>
+    <div class="stitle reveal">Gagabolsi Sir — Live Math Class</div>
+    <p class="ssub reveal">Ask any question — Sir explains step-by-step on the blackboard</p>
+  </div>
+  <div class="livewrap">
+    <div class="livehbar">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="livebadge"><span class="ldot"></span> LIVE</div>
+        <span style="font-size:13px;font-weight:700;color:var(--text);">EduZoneList — Math with Gagabolsi Sir</span>
+      </div>
+      <div style="display:flex;gap:14px;align-items:center;">
+        <span style="font-size:12px;color:var(--muted);font-weight:600;">👁 <span id="vNum">1</span> watching</span>
+        <span id="liveTimer" style="font-family:'Courier New',monospace;font-size:12px;color:var(--primary);font-weight:700;"></span>
+      </div>
+    </div>
+    <div class="livebody">
+      <!-- STAGE -->
+      <div class="stage">
+        <div class="slight"></div>
+        <div class="board"><div class="boardtxt" id="boardTxt">Welcome to Math Class! 📐
+Ask a question in the chat →
+I will solve it right here!</div></div>
+        <div class="chalk-t">
+          <div class="ch" style="width:19px;background:#f0f0e0;"></div>
+          <div class="ch" style="width:14px;background:#f0d0c0;"></div>
+          <div class="ch" style="width:16px;background:#d0e0f0;"></div>
+        </div>
+        <div class="wdots" id="wdots">
+          <span class="wdt">Sir is writing</span>
+          <span class="wdd" style="animation:bounce2 .7s 0s infinite;"></span>
+          <span class="wdd" style="animation:bounce2 .7s .15s infinite;"></span>
+          <span class="wdd" style="animation:bounce2 .7s .3s infinite;"></span>
+        </div>
+        <div class="sbub" id="sbub">Assalamu Alaikum! 👋 I'm Gagabolsi Sir. Ask me any Math question!</div>
+        <div class="tfig">
+          <svg width="152" height="222" viewBox="0 0 152 222" id="tsvg">
+            <ellipse cx="76" cy="218" rx="40" ry="6" fill="rgba(0,0,0,0.22)"/>
+            <rect x="35" y="116" width="82" height="90" rx="8" fill="#1e3a8a"/>
+            <polygon points="76,121 52,116 59,156" fill="#172554"/>
+            <polygon points="76,121 100,116 93,156" fill="#172554"/>
+            <polygon points="76,118 69,131 76,170 83,131" fill="#dc2626"/>
+            <polygon points="76,114 64,121 76,126 88,121" fill="white"/>
+            <circle cx="76" cy="144" r="2.5" fill="rgba(255,255,255,0.28)"/>
+            <circle cx="76" cy="155" r="2.5" fill="rgba(255,255,255,0.28)"/>
+            <rect x="12" y="118" width="25" height="13" rx="6" fill="#1e3a8a" transform="rotate(27,24,124)"/>
+            <rect x="2" y="143" width="13" height="27" rx="5" fill="#c8a882" transform="rotate(13,8.5,156)"/>
+            <rect x="0" y="168" width="4" height="14" rx="2" fill="#f0f0e0" transform="rotate(13,2,175)"/>
+            <rect x="115" y="118" width="25" height="13" rx="6" fill="#1e3a8a" transform="rotate(-17,127,124)"/>
+            <rect x="124" y="141" width="13" height="26" rx="5" fill="#c8a882" transform="rotate(-7,130,154)"/>
+            <rect x="43" y="200" width="26" height="17" rx="5" fill="#111827"/>
+            <rect x="83" y="200" width="26" height="17" rx="5" fill="#111827"/>
+            <ellipse cx="56" cy="217" rx="15" ry="6" fill="#0f172a"/>
+            <ellipse cx="96" cy="217" rx="15" ry="6" fill="#0f172a"/>
+            <rect x="65" y="96" width="22" height="23" rx="6" fill="#c8a882"/>
+            <ellipse cx="76" cy="77" rx="30" ry="32" fill="#c8a882"/>
+            <ellipse cx="76" cy="51" rx="30" ry="15" fill="#2c1810"/>
+            <rect x="46" y="51" width="60" height="11" fill="#2c1810" rx="4"/>
+            <ellipse cx="46" cy="77" rx="6" ry="8" fill="#b8956e"/>
+            <ellipse cx="106" cy="77" rx="6" ry="8" fill="#b8956e"/>
+            <g id="eyesOpen"><ellipse cx="63" cy="76" rx="7" ry="7.5" fill="white"/><ellipse cx="89" cy="76" rx="7" ry="7.5" fill="white"/><circle cx="64" cy="77" r="4" fill="#2c1810"/><circle cx="90" cy="77" r="4" fill="#2c1810"/><circle cx="65" cy="76" r="1.5" fill="white"/><circle cx="91" cy="76" r="1.5" fill="white"/></g>
+            <g id="eyesBlink" style="display:none;"><rect x="56" y="74" width="14" height="3" rx="1.5" fill="#2c1810"/><rect x="82" y="74" width="14" height="3" rx="1.5" fill="#2c1810"/></g>
+            <path d="M56 65 Q63 61 70 65" stroke="#2c1810" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M82 65 Q89 61 96 65" stroke="#2c1810" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M74 81 Q76 87 78 81" stroke="#b8956e" stroke-width="1.5" fill="none"/>
+            <path d="M66 91 Q76 98 86 91" stroke="#8b4513" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M64 86 Q76 89 88 86" stroke="#2c1810" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <circle cx="63" cy="76" r="9.5" fill="none" stroke="#3d2b1f" stroke-width="2"/>
+            <circle cx="89" cy="76" r="9.5" fill="none" stroke="#3d2b1f" stroke-width="2"/>
+            <line x1="72.5" y1="76" x2="79.5" y2="76" stroke="#3d2b1f" stroke-width="2"/>
+            <line x1="46" y1="73" x2="53.5" y2="74" stroke="#3d2b1f" stroke-width="1.5"/>
+            <line x1="98.5" y1="74" x2="106" y2="73" stroke="#3d2b1f" stroke-width="1.5"/>
+          </svg>
+        </div>
+      </div>
+      <!-- CHAT -->
+      <div class="lchat">
+        <div class="lchead">💬 Live Chat <span class="lthink" id="lthink">Sir is thinking...</span></div>
+        <div class="lcmsgs" id="lcmsgs">
+          <div style="font-size:11px;color:rgba(100,116,139,.4);text-align:center;padding:3px;">Class started — ask your question 📚</div>
+          <div class="lmsg"><div class="lmav t">👨‍🏫</div><div><div class="lmname t">GAGABOLSI SIR</div><div class="lmbub t">Assalamu Alaikum! Type your Math question and I'll solve it on the board! 📐</div></div></div>
+        </div>
+        <div class="lcinput">
+          <div class="lcirow">
+            <input class="lci" id="lci" type="text" placeholder="Ask a Math question..." onkeydown="if(event.key==='Enter')sendQ()">
+            <button class="lsend" id="lsend" onclick="sendQ()">➤</button>
+          </div>
+          <div class="lqbs">
+            <button class="lqb" onclick="qA('Explain fractions with example')">Fractions</button>
+            <button class="lqb" onclick="qA('Solve linear equations')">Equations</button>
+            <button class="lqb" onclick="qA('Pythagoras theorem')">Pythagoras</button>
+            <button class="lqb" onclick="qA('Area and perimeter')">Geometry</button>
+            <button class="lqb" onclick="qA('BODMAS rule examples')">BODMAS</button>
+            <button class="lqb" onclick="qA('Multiplication table tricks')">Tables</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="livebottom">
+      <span style="font-size:12px;color:var(--muted);font-weight:600;">📅 Live every night 10–11 PM</span>
+      <span style="background:#dcfce7;color:#065f46;padding:5px 13px;border-radius:100px;font-size:11px;font-weight:700;">🎥 All Classes Recorded</span>
+      <span style="background:var(--pl);color:var(--primary);padding:5px 13px;border-radius:100px;font-size:11px;font-weight:700;">📱 01633-003462</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- TEACHER -->
+<section id="teacher" style="background:var(--light);">
+<div class="si">
+  <div class="sh c"><div class="stag">Your Teacher</div><div class="stitle reveal">One Expert, All Classes</div></div>
+  <div class="tchcard reveal">
+    <div class="tchimg">👨‍🏫</div>
+    <div class="tchi">
+      <h3>Gagabolsi Sir</h3>
+      <div class="tchi-role">Lead Instructor — EduZoneList</div>
+      <p>Gagabolsi Sir personally teaches all 12 classes every single night. With expertise across all school subjects, he ensures every student gets clear, step-by-step explanations. Every live session is fully recorded so you never miss a lesson.</p>
+      <div class="tsts">
+        <div><div class="tstn">12</div><div class="tstl">Classes</div></div>
+        <div><div class="tstn">365</div><div class="tstl">Nights/Year</div></div>
+        <div><div class="tstn">100%</div><div class="tstl">Recorded</div></div>
+        <div><div class="tstn">24/7</div><div class="tstl">Support</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" style="background:white;">
+<div class="si">
+  <div class="sh c">
+    <div class="stag">Student Reviews</div>
+    <div class="stitle reveal">What Our Students Say</div>
+    <p class="ssub reveal">Thousands of students across Bangladesh are learning with EduZoneList</p>
+  </div>
+  <div class="revg">
+    <div class="revc reveal"><div class="rstars">★★★★★</div><div class="rtxt">"The live classes are amazing! Gagabolsi Sir explains everything so clearly. The recorded backup means I never miss anything."</div><div class="rauth"><div class="rav">R</div><div><div class="rname">Rahela Begum</div><div class="rcls">Class 9 Student</div></div></div></div>
+    <div class="revc reveal"><div class="rstars">★★★★★</div><div class="rtxt">"First month was completely free and I learned so much! The payment to continue was very affordable. Best decision ever."</div><div class="rauth"><div class="rav">K</div><div><div class="rname">Karim Hossain</div><div class="rcls">Class 10 Student</div></div></div></div>
+    <div class="revc reveal"><div class="rstars">★★★★★</div><div class="rtxt">"My child is in Class 4 and loves the live sessions. Gagabolsi Sir is very patient and explains things simply. Highly recommended!"</div><div class="rauth"><div class="rav">N</div><div><div class="rname">Nasrin Akter</div><div class="rcls">Parent, Class 4</div></div></div></div>
+    <div class="revc reveal"><div class="rstars">★★★★★</div><div class="rtxt">"The AI Math teacher feature is incredible! Step-by-step solutions on the blackboard. It's like having a private tutor 24/7."</div><div class="rauth"><div class="rav">F</div><div><div class="rname">Farhan Ahmed</div><div class="rcls">Class 12 Student</div></div></div></div>
+    <div class="revc reveal"><div class="rstars">★★★★★</div><div class="rtxt">"I failed Math twice before EduZoneList. After 2 months I passed with A grade! Live classes made all the difference."</div><div class="rauth"><div class="rav">S</div><div><div class="rname">Sumaiya Islam</div><div class="rcls">Class 8 Student</div></div></div></div>
+    <div class="revc reveal"><div class="rstars">★★★★★</div><div class="rtxt">"Excellent for SSC preparation. Gagabolsi Sir covers every topic thoroughly. The 10 PM class fits perfectly with our schedule."</div><div class="rauth"><div class="rav">T</div><div><div class="rname">Tanvir Mahmud</div><div class="rcls">SSC Candidate</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<!-- PAYMENT -->
+<section id="payment" style="background:var(--light);">
+<div class="si">
+  <div class="sh c">
+    <div class="stag">Enrollment</div>
+    <div class="stitle reveal">Start Your Journey Today</div>
+    <p class="ssub reveal">First month free — then simple payment to continue</p>
+  </div>
+  <div style="max-width:700px;margin:0 auto;">
+    <div class="ptabs">
+      <button class="ptab on" id="pt1" onclick="showPT(1)">🎉 1st Month FREE</button>
+      <button class="ptab" id="pt2" onclick="showPT(2)">💳 After Free Month</button>
+    </div>
+    <div id="pfree">
+      <div class="pcard">
+        <div class="pcardtop" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);">
+          <div style="text-align:center;">
+            <div style="font-family:'Poppins',sans-serif;font-size:60px;font-weight:900;color:#065f46;line-height:1;margin-bottom:10px;">FREE</div>
+            <h3 style="font-size:20px;font-weight:800;color:#065f46;margin-bottom:10px;">First Month — Zero Payment</h3>
+            <p style="font-size:14px;color:#047857;max-width:420px;margin:0 auto 18px;line-height:1.8;">Send your name and class number to our WhatsApp. Account activated within minutes — completely free!</p>
+            <div style="display:flex;flex-wrap:wrap;gap:7px;justify-content:center;">
+              <span style="background:white;color:#065f46;border:1px solid #a7f3d0;padding:5px 13px;border-radius:100px;font-size:12px;font-weight:800;">✅ All Classes</span>
+              <span style="background:white;color:#065f46;border:1px solid #a7f3d0;padding:5px 13px;border-radius:100px;font-size:12px;font-weight:800;">✅ Live Access</span>
+              <span style="background:white;color:#065f46;border:1px solid #a7f3d0;padding:5px 13px;border-radius:100px;font-size:12px;font-weight:800;">✅ Recordings</span>
+              <span style="background:white;color:#065f46;border:1px solid #a7f3d0;padding:5px 13px;border-radius:100px;font-size:12px;font-weight:800;">✅ 0 Taka</span>
+            </div>
+          </div>
+        </div>
+        <div class="psteps">
+          <div class="pstl">HOW TO REGISTER FREE</div>
+          <div class="psrow"><div class="psn" style="background:var(--green);">1</div><div class="pst">Open WhatsApp and send your <strong>name</strong> and <strong>class number</strong> to <strong>01633-003462</strong></div></div>
+          <div class="psrow"><div class="psn" style="background:var(--green);">2</div><div class="pst">We activate your free account <strong>within minutes ✅</strong></div></div>
+          <div class="psrow"><div class="psn" style="background:var(--green);">3</div><div class="pst">Join tonight's live class at <strong>10:00 PM</strong> — or watch recordings anytime!</div></div>
+          <div class="psrow"><div class="psn" style="background:var(--green);">4</div><div class="pst">After 1 month, pay to continue — <strong>no pressure, stop anytime.</strong></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="ppaid" style="display:none;">
+      <div class="pcard">
+        <div class="pcardtop">
+          <p style="font-size:14px;color:var(--muted);margin-bottom:4px;">After your free month — pay to keep full access</p>
+          <div class="pmeths">
+            <div class="pmt">📱 bKash</div><div class="pmt">💳 Visa / MasterCard</div>
+            <div class="pmt">💵 Nagad</div><div class="pmt">🏦 Rocket</div>
+          </div>
+          <div class="pnumbox">
+            <div class="pnumlbl">Send Payment to This Number</div>
+            <div class="pnum">01633-003462</div>
+            <button class="cpybtn" id="cpybtn" onclick="copyNum()">📋 Copy Number</button>
+          </div>
+        </div>
+        <div class="psteps">
+          <div class="pstl">PAYMENT STEPS</div>
+          <div class="psrow"><div class="psn">1</div><div class="pst">Open bKash / Nagad and send payment to <strong>01633-003462</strong></div></div>
+          <div class="psrow"><div class="psn">2</div><div class="pst">Take a <strong>screenshot</strong> of the confirmation</div></div>
+          <div class="psrow"><div class="psn">3</div><div class="pst">Send screenshot via WhatsApp to <strong>01633-003462</strong> with your name and class</div></div>
+          <div class="psrow"><div class="psn">4</div><div class="pst">Account renewed instantly ✅ — continue all live classes and recordings!</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="ftin">
+  <div class="ftop">
+    <div>
+      <div class="flogo">📚 EduZoneList</div>
+      <div class="fdesc">Bangladesh's top-rated online learning platform for Class 1–12. Live classes every night at 10 PM, full recorded backup, and one dedicated expert teacher for all subjects.</div>
+      <div class="fcontact">📧 <a href="mailto:support@eduzonelist.com">support@eduzonelist.com</a><br>📱 <a href="tel:01633003462">01633-003462</a><br>📍 Dhaka, Bangladesh</div>
+    </div>
+    <div class="fcol"><h4>Quick Links</h4><a href="#classes">Select Class</a><a href="#courses">Courses</a><a href="#live">Live Class</a><a href="#reviews">Reviews</a><a href="#teacher">Our Teacher</a></div>
+    <div class="fcol"><h4>Classes</h4><a href="#classes">Class 1–5 (Primary)</a><a href="#classes">Class 6–8 (Junior)</a><a href="#classes">Class 9–10 (SSC)</a><a href="#classes">Class 11–12 (HSC)</a></div>
+    <div class="fcol"><h4>Support</h4><a href="#payment">How to Enroll</a><a href="#free">Free Trial</a><a href="tel:01633003462">Contact Us</a><a href="#">Terms & Conditions</a><a href="#">Privacy Policy</a></div>
+  </div>
+  <div class="fbot">
+    <p>© 2025 EduZoneList. All Rights Reserved.</p>
+    <div style="display:flex;gap:18px;flex-wrap:wrap;"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Refund Policy</a></div>
+  </div>
+</div>
+</footer>
+
+<script>
+function go(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'});}
+
+// CLASS SELECTOR
+const csubs={1:["English Language","Maths — Numbers & Counting","Our Environment","Art & Drawing"],2:["Bangla Language","Mathematics","General Science","Drawing"],3:["English Reading & Writing","Mathematics","Bangladesh & World","Science"],4:["English Grammar","Mathematics","Social Science","General Science"],5:["English & Composition","Mathematics","Bangladesh Studies","Science"],6:["English Language","Mathematics","Geography & History","General Science","ICT Basics"],7:["English Grammar","Algebra & Geometry","World History","Physics Intro","ICT"],8:["English Literature","Advanced Math","Chemistry","Biology","ICT"],9:["English — SSC","Higher Math","Physics","Chemistry","Biology","ICT"],10:["English — Board Exam","Mathematics","Physics","Chemistry","Biology","Higher Math"],11:["English — HSC","Physics I","Chemistry I","Biology I","Higher Math I","ICT"],12:["English — HSC Final","Physics II","Chemistry II","Biology II","Higher Math II","Admission Prep"]};
+function sc(n){
+  document.querySelectorAll('.cb').forEach((b,i)=>b.classList.toggle('on',i===n-1));
+  document.getElementById('cct').textContent='📖 Course Schedule — Class '+n;
+  document.getElementById('ccta').textContent='Class '+n;
+  const s=csubs[n]||[];
+  document.getElementById('ccl').innerHTML=s.map((x,i)=>{
+    const free=i<2,lock=!free,live=i%3===0;
+    const ic=lock?'ik':(live?'il':'if'),em=lock?'🔒':(live?'🔴':'🎥');
+    const bc=lock?'bk':(free?'bf':(live?'bl':'bf')),bt=lock?'Premium':(free?'Free Trial':(live?'Live 10 PM':'Recorded'));
+    return`<div class="ccrow"><div class="ccico ${ic}">${em}</div><div style="flex:1"><div class="ccname">${x}</div><div class="ccmeta">Gagabolsi Sir · Live 10–11 PM · Recorded backup</div></div><span class="ccbadge ${bc}">${bt}</span></div>`;
+  }).join('');
+  const p=document.getElementById('ccp');p.classList.add('show');
+  setTimeout(()=>p.scrollIntoView({behavior:'smooth',block:'nearest'}),120);
+}
+
+// PAYMENT TAB
+function showPT(n){
+  document.getElementById('pfree').style.display=n===1?'block':'none';
+  document.getElementById('ppaid').style.display=n===2?'block':'none';
+  document.getElementById('pt1').classList.toggle('on',n===1);
+  document.getElementById('pt2').classList.toggle('on',n===2);
+}
+function copyNum(){
+  navigator.clipboard.writeText('01633003462').then(()=>{
+    const b=document.getElementById('cpybtn');b.textContent='✅ Copied!';b.classList.add('done');
+    setTimeout(()=>{b.textContent='📋 Copy Number';b.classList.remove('done');},2500);
+  });
+}
+
+// LIVE TIMER
+setInterval(()=>{const n=new Date(),e=document.getElementById('liveTimer');if(e)e.textContent=[n.getHours(),n.getMinutes(),n.getSeconds()].map(x=>String(x).padStart(2,'0')).join(':');},1000);
+setInterval(()=>{const e=document.getElementById('vNum');if(e)e.textContent=Math.random()<.12?2:1;},9000);
+
+// BLINK
+function blink(){const o=document.getElementById('eyesOpen'),c=document.getElementById('eyesBlink');if(!o||!c)return;o.style.display='none';c.style.display='block';setTimeout(()=>{o.style.display='block';c.style.display='none';},130);}
+setInterval(blink,3400);setInterval(()=>setTimeout(blink,200),5600);
+
+// WRITING ANIM
+function setW(on){
+  const d=document.getElementById('wdots'),s=document.getElementById('tsvg'),t=document.getElementById('lthink');
+  if(d)d.style.display=on?'flex':'none';
+  if(s)s.style.animation=on?'teacherW 0.5s ease-in-out infinite':'none';
+  if(t)t.style.display=on?'block':'none';
+}
+function typeB(text,cb){
+  const b=document.getElementById('boardTxt');if(!b){if(cb)cb();return;}
+  b.textContent='';let i=0;
+  const iv=setInterval(()=>{if(i<text.length){b.textContent+=text[i++];}else{clearInterval(iv);if(cb)cb();}},15);
+}
+function setSpeech(t){const s=document.getElementById('sbub');if(s)s.textContent=t;}
+
+// CHAT
+function addMsg(role,text){
+  const box=document.getElementById('lcmsgs');if(!box)return;
+  const isT=role==='t';
+  const d=document.createElement('div');d.className='lmsg';
+  d.innerHTML=`<div class="lmav ${isT?'t':'s'}">${isT?'👨‍🏫':'🧑‍🎓'}</div><div><div class="lmname ${isT?'t':'s'}">${isT?'GAGABOLSI SIR':'YOU'}</div><div class="lmbub ${isT?'t':'s'}">${text}</div></div>`;
+  box.appendChild(d);box.scrollTop=box.scrollHeight;
+}
+// ── GAGABOLSI SIR — Smart Local Math Teacher ──
+const lessons = {
+  fraction: {
+    chat: "Excellent question! Fractions are very easy once you understand the top and bottom numbers. Let me show you on the board! 😊",
+    speech: "So students, a fraction has two parts — numerator on top, denominator on bottom!",
+    board: `FRACTIONS — Class Lesson
+━━━━━━━━━━━━━━━━━━━━━━
+
+A fraction = Part / Whole
+
+Example:  3/4  means
+  → Top (Numerator)   = 3 parts we have
+  → Bottom (Denominator) = 4 total parts
+
+ 1/2 = 0.5  (Half)
+ 1/4 = 0.25 (Quarter)
+ 3/4 = 0.75 (Three quarters)
+
+Adding fractions (same bottom):
+  1/5 + 2/5 = 3/5  ✅
+
+Adding (different bottom):
+  1/2 + 1/3
+  = 3/6 + 2/6
+  = 5/6  ✅
+
+Answer: Always make bottoms equal first!`
+  },
+  equation: {
+    chat: "Very good question! Linear equations are like a balance scale — whatever you do on one side, do the same on the other. Watch the board! 📐",
+    speech: "Students, think of the equation like a balance — both sides must always be equal!",
+    board: `LINEAR EQUATIONS — Step by Step
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Rule: Keep both sides equal!
+
+Example 1:  x + 5 = 12
+  Step 1: x + 5 - 5 = 12 - 5
+  Step 2: x = 7  ✅
+
+Example 2:  3x = 18
+  Step 1: 3x ÷ 3 = 18 ÷ 3
+  Step 2: x = 6  ✅
+
+Example 3:  2x + 4 = 14
+  Step 1: 2x = 14 - 4 = 10
+  Step 2: x = 10 ÷ 2
+  Answer: x = 5  ✅
+
+Check: 2(5) + 4 = 10 + 4 = 14 ✓`
+  },
+  pythagoras: {
+    chat: "Wah! Pythagoras is one of the most important theorems in geometry! Very easy formula — a² + b² = c². See the board! 🔺",
+    speech: "Students, in a right triangle, the longest side squared equals the sum of other two sides squared!",
+    board: `PYTHAGORAS THEOREM
+━━━━━━━━━━━━━━━━━━━━━━
+
+Formula:  a² + b² = c²
+  a, b = two shorter sides
+  c    = hypotenuse (longest side)
+
+Example 1: Find c
+  a = 3,  b = 4
+  c² = 3² + 4²
+  c² = 9 + 16 = 25
+  c  = √25 = 5  ✅
+
+Example 2: Find missing side
+  a = 5,  c = 13
+  b² = c² - a²
+  b² = 169 - 25 = 144
+  b  = √144 = 12  ✅
+
+Remember: Only works for
+RIGHT ANGLE triangles! 📐`
+  },
+  geometry: {
+    chat: "Area and perimeter — two very important concepts! Area is the space inside, perimeter is the distance around. Let me write all formulas! 📏",
+    speech: "Remember students — area is inside space, perimeter is the boundary around the shape!",
+    board: `AREA & PERIMETER FORMULAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SQUARE (side = s)
+  Area      = s × s = s²
+  Perimeter = 4 × s
+
+RECTANGLE (l = length, w = width)
+  Area      = l × w
+  Perimeter = 2(l + w)
+
+TRIANGLE (b = base, h = height)
+  Area      = (b × h) / 2
+  Perimeter = a + b + c (all sides)
+
+CIRCLE (r = radius)
+  Area      = π × r²  (π = 3.14)
+  Perimeter = 2 × π × r
+
+Example: Rectangle l=8, w=5
+  Area      = 8 × 5 = 40 cm²  ✅
+  Perimeter = 2(8+5) = 26 cm  ✅`
+  },
+  bodmas: {
+    chat: "BODMAS is the rule that tells us which operation to do first in a math problem. Very important for all students! Watch carefully! ✏️",
+    speech: "BODMAS — Brackets first, then Orders, then Division, Multiplication, Addition, Subtraction!",
+    board: `BODMAS RULE
+━━━━━━━━━━━━━━━━━━━━━━
+
+B - Brackets       ( )  first
+O - Orders         x², √  second
+D - Division       ÷    third
+M - Multiplication ×    fourth
+A - Addition       +    fifth
+S - Subtraction    -    last
+
+Example 1:  2 + 3 × 4
+  Step 1: × first  → 3 × 4 = 12
+  Step 2: +        → 2 + 12
+  Answer: 14  ✅
+
+Example 2:  (5 + 3) × 2 - 4 ÷ 2
+  Step 1: Brackets  → (8) × 2 - 4 ÷ 2
+  Step 2: × and ÷   → 16 - 2
+  Step 3: -         → 14
+  Answer: 14  ✅`
+  },
+  tables: {
+    chat: "Multiplication tables are the foundation of all math! I will teach you the best tricks to memorize them quickly. Very easy! 😄",
+    speech: "Students, once you know your tables by heart, all other math becomes much faster!",
+    board: `MULTIPLICATION TABLE TRICKS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+× 2  → Just double the number
+  7 × 2 = 14   (7+7)
+
+× 5  → Ends in 0 or 5
+  8 × 5 = 40   (half of 8, add 0)
+
+× 9  → Fingers trick!
+  9 × 3: fold 3rd finger
+  → 2 fingers left, 7 right = 27 ✅
+  (answer digits always add to 9)
+
+× 10 → Just add a zero
+  6 × 10 = 60
+
+× 11 (up to 9):
+  Repeat the digit!
+  7 × 11 = 77
+
+Table of 6:
+6,12,18,24,30,36,42,48,54,60 ✅`
+  }
+};
+
+const greetings = [
+  "Assalamu Alaikum! Great to see you today! 👋 I'm Gagabolsi Sir. What Math topic shall we learn?",
+  "Salaam students! Ask me anything — I am here to help you! 😊",
+  "Very good! I love students who ask questions! That is how we learn! 🌟",
+];
+
+const fallbacks = [
+  { key: ['add','plus','sum'], topic: 'addition' },
+  { key: ['subtract','minus','difference'], topic: 'subtraction' },
+  { key: ['multipl','times','product'], topic: 'multiply' },
+  { key: ['divide','division','quotient'], topic: 'divide' },
+  { key: ['percent','%'], topic: 'percent' },
+];
+
+function getLocalAnswer(q) {
+  const ql = q.toLowerCase();
+  if(/fraction|numerator|denominator/.test(ql)) return lessons.fraction;
+  if(/equation|solve.*x|linear|algebra/.test(ql)) return lessons.equation;
+  if(/pythagoras|hypotenuse|right.*triangle|triangle.*side/.test(ql)) return lessons.pythagoras;
+  if(/area|perimeter|rectangle|square|circle|geometry/.test(ql)) return lessons.geometry;
+  if(/bodmas|order.*operation|bracket/.test(ql)) return lessons.bodmas;
+  if(/table|multipli|times table/.test(ql)) return lessons.tables;
+
+  // Try to detect and solve simple arithmetic
+  const arith = q.match(/(\d+)\s*([\+\-\×\*\/÷x])\s*(\d+)/);
+  if(arith) {
+    const a=parseFloat(arith[1]), op=arith[2], b=parseFloat(arith[3]);
+    let ans, opname;
+    if(/[\+]/.test(op)){ans=a+b;opname='Addition';}
+    else if(/[\-]/.test(op)){ans=a-b;opname='Subtraction';}
+    else if(/[\×\*x]/.test(op)){ans=a*b;opname='Multiplication';}
+    else if(/[\/÷]/.test(op)){ans=(b!==0?a/b:'undefined');opname='Division';}
+    if(ans!==undefined){
+      return {
+        chat: `Excellent! Let me solve ${a} ${op} ${b} for you on the board! Very simple calculation! 😊`,
+        speech: `Watch students — I will solve this step by step!`,
+        board: `${opname.toUpperCase()}
+━━━━━━━━━━━━━━━━━━━━━━
+
+Question: ${a} ${op} ${b} = ?
+
+Step 1: Identify the numbers
+  First number  = ${a}
+  Second number = ${b}
+  Operation     = ${opname}
+
+Step 2: Calculate
+  ${a} ${op} ${b} = ${ans}
+
+Answer: ${ans}  ✅
+
+${opname==='Division'&&b!==0?`Check: ${ans} × ${b} = ${ans*b} ✓`:''}`
+      };
+    }
+  }
+
+  // Hello / greeting
+  if(/hello|hi|salam|assalam|good/.test(ql)){
+    return {
+      chat: greetings[Math.floor(Math.random()*greetings.length)],
+      speech: "Welcome students! I am ready to teach!",
+      board: `WELCOME TO MATH CLASS! 🎓
+━━━━━━━━━━━━━━━━━━━━━━
+
+I am Gagabolsi Sir — your
+dedicated Math teacher.
+
+Topics I can teach you:
+  📐 Fractions
+  📐 Linear Equations
+  📐 Pythagoras Theorem
+  📐 Area & Perimeter
+  📐 BODMAS Rule
+  📐 Multiplication Tables
+  📐 Any arithmetic (+,-,×,÷)
+
+Just type your question
+and I will solve it here! ✏️`
+    };
+  }
+
+  // Generic fallback with the question on board
+  return {
+    chat: `Very interesting question! Let me explain this topic on the board for you. Pay attention students! 📝`,
+    speech: `Good question! Let me write this on the board!`,
+    board: `YOUR QUESTION:
+━━━━━━━━━━━━━━━━━━━━━━
+
+"${q}"
+
+This is a great topic to study!
+
+💡 Tips for this topic:
+  • Read your textbook carefully
+  • Practice with examples
+  • Ask questions in class
+
+📌 Quick Topics I can solve:
+  → Type: fractions
+  → Type: equations
+  → Type: pythagoras
+  → Type: geometry
+  → Type: bodmas
+  → Type: 12 × 8 (any sum!)
+
+I am always here to help! ✅`
+  };
+}
+
+function sendQ(){
+  const inp=document.getElementById('lci'),q=inp.value.trim();if(!q)return;
+  inp.value='';
+  const btn=document.getElementById('lsend');if(btn){btn.disabled=true;btn.style.opacity='.5';}
+  addMsg('s',q);
+  setW(true);setSpeech('Let me solve this... ✍️');typeB('Calculating...\nPlease wait...');
+
+  // Simulate thinking delay like a real teacher
+  setTimeout(()=>{
+    const ans = getLocalAnswer(q);
+    setSpeech(ans.speech);
+    typeB(ans.board, ()=>setW(false));
+    addMsg('t', ans.chat);
+    if(btn){btn.disabled=false;btn.style.opacity='1';}
+  }, 1200);
+}
+function qA(q){document.getElementById('lci').value=q;sendQ();}
+
+// REVEAL
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in');}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
